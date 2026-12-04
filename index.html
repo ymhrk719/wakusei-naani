@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>わくせい なあに？ | スマホアプリ：しゃべって答える天体の名前当てクイズ</title>
+<meta name="description" content="スマホアプリ『わくせい なあに？』は、惑星や星の名前を声でしゃべって答える、iPhone・iPad／Android向けの子どもアプリです。全36天体のイラスト図鑑つき。図鑑では、それぞれの天体が回っている動画も見られます。現在ストア公開準備中（無料・登録不要予定）。日本語と英語に対応。">
+<link rel="canonical" href="https://ymhrk719.github.io/wakusei-naani/">
+<link rel="alternate" hreflang="en" href="https://ymhrk719.github.io/wakusei-naani/en.html">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="わくせい なあに？ | スマホアプリ：しゃべって答える天体の名前当てクイズ">
+<meta property="og:description" content="スマホアプリ『わくせい なあに？』は、惑星や星の名前を声でしゃべって答える、iPhone・iPad／Android向けの子どもアプリです。全36天体のイラスト図鑑つき。図鑑では、それぞれの天体が回っている動画も見られます。現在ストア公開準備中（無料・登録不要予定）。日本語と英語に対応。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ymhrk719.github.io/wakusei-naani/">
+<meta property="og:image" content="https://ymhrk719.github.io/wakusei-naani/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"わくせい なあに？","operatingSystem":["iOS","Android"],"applicationCategory":"GameApplication","url":"https://ymhrk719.github.io/wakusei-naani/","inLanguage":["ja","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"Yamabuki Haruki"}}
+</script>
+<style>
+  :root{
+    --bg:#05091a;
+    --bg-deep:#02040c;
+    --card:rgba(255,255,255,.07);
+    --ink:#edf4ff;
+    --ink-soft:#a9c5f2;
+    --accent:#ff9e7d;
+    --accent2:#7fd4ff;
+    --line:rgba(169,197,242,.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(180deg,#02040c 0%,#0a1128 45%,#060b1d 75%,var(--bg-deep) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+  h2{
+    font-size:1.4rem;text-align:center;margin:0 0 1.1em;color:var(--ink);
+  }
+  h2::after{
+    content:"";display:block;width:56px;height:3px;border-radius:2px;
+    background:var(--accent);margin:.5em auto 0;opacity:.85;
+  }
+  section{padding:52px 0 8px;}
+  p{margin:0 0 1em;}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative;
+    text-align:center;
+    padding:64px 0 0;
+    overflow:hidden;
+  }
+  header.hero::before{ /* 星空 */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+    background-image:
+      radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.8) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 32% 64%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(2.5px 2.5px at 57% 18%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 74% 48%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(2px 2px at 88% 30%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 45% 84%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(2px 2px at 6% 72%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 94% 78%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(90% 120% at 50% 0%, rgba(110,160,255,.20) 0%, rgba(110,160,255,0) 70%);
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .hero .icon{
+    width:120px;height:120px;border-radius:26px;
+    box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 32px rgba(110,160,255,.35);
+  }
+  .hero h1{font-size:2.1rem;margin:.45em 0 .15em;letter-spacing:.04em;text-shadow:0 0 18px rgba(110,160,255,.55),0 0 46px rgba(110,160,255,.30);}
+  .hero .tag{color:var(--ink-soft);font-size:1.05rem;margin:0 0 1.4em;}
+  .stores{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 0 8px;}
+  .store{
+    display:inline-block;padding:10px 22px;border-radius:999px;
+    border:2px solid var(--line);background:var(--card);color:var(--ink-soft);
+    font-size:.95rem;font-weight:700;
+    backdrop-filter:blur(6px);
+  }
+  .store.soon{opacity:.8;}
+  .hero .hero-img{
+    display:block;width:100%;max-width:880px;height:auto;aspect-ratio:1760/754;
+    margin:30px auto 0;
+    border-radius:18px;border:1px solid var(--line);
+    box-shadow:0 14px 40px rgba(0,0,0,.50),0 0 44px rgba(110,160,255,.14);
+  }
+
+  /* ---------- features ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;
+    backdrop-filter:blur(6px);
+  }
+  .card h3{margin:.1em 0 .5em;font-size:1.08rem;color:var(--accent);}
+  .card p{margin:0;color:var(--ink-soft);font-size:.96rem;}
+
+  /* ---------- feature rows with screenshots ---------- */
+  .feature{
+    display:grid;grid-template-columns:1fr 300px;gap:34px;align-items:center;
+    margin:0 0 44px;
+  }
+  .feature:last-child{margin-bottom:8px;}
+  .feature.flip{grid-template-columns:300px 1fr;}
+  .feature.flip .phone{order:-1;}
+  .feature h3{font-size:1.2rem;margin:0 0 .5em;color:var(--ink);}
+  .feature h3 .no{
+    display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;
+    border-radius:50%;background:rgba(127,212,255,.16);border:1px solid var(--line);
+    color:var(--accent2);font-size:.85em;margin-right:.45em;vertical-align:.08em;
+  }
+  .feature p{color:var(--ink-soft);font-size:.98rem;margin:0;}
+  .phone{
+    aspect-ratio:1125/2436;
+    border-radius:38px;padding:9px;
+    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+    border:1px solid var(--line);
+    box-shadow:0 16px 36px rgba(0,0,0,.50),0 0 30px rgba(110,160,255,.10);
+    backdrop-filter:blur(6px);
+  }
+  .phone img{display:block;width:100%;height:100%;object-fit:contain;border-radius:30px;}
+  @media (max-width:720px){
+    .feature,.feature.flip{grid-template-columns:1fr;gap:18px;}
+    .feature.flip .phone{order:0;}
+    .phone{max-width:280px;margin:0 auto;width:100%;}
+    .feature h3{text-align:center;}
+    .hero h1{font-size:1.8rem;}
+    section{padding:42px 0 8px;}
+  }
+
+  /* ---------- notes / footer ---------- */
+  .notes{
+    background:rgba(255,158,125,.08);border:1px dashed var(--line);border-radius:14px;
+    padding:18px 22px;color:var(--ink-soft);font-size:.95rem;
+  }
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:.9rem;
+    padding:44px 0 40px;margin-top:48px;border-top:1px solid var(--line);
+  }
+  footer a{color:var(--accent);}
+  footer .siblings{margin:0 0 1em;}
+  footer .siblings a{margin:0 .6em;white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="img/icon.jpg" alt="わくせい なあに？ アプリアイコン" width="256" height="256">
+    <h1>わくせい なあに？</h1>
+    <p class="tag">しゃべって答える、惑星と星の名前当てクイズ。<br>全36天体のイラスト図鑑つき。</p>
+    <div class="stores">
+      <!-- 公開後に App Store のバッジ＋リンクへ差し替え -->
+      <span class="store soon">App Store： 準備中</span>
+      <!-- 公開後に Google Play のバッジ＋リンクへ差し替え -->
+      <span class="store soon">Google Play： 準備中</span>
+    </div>
+    <img class="hero-img" src="img/hero.jpg" alt="『わくせい なあに？』のタイトルとクイズ・図鑑画面のイメージ" width="1760" height="754">
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>どんなアプリ？</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>声で答えるクイズ</h3>
+        <p>天体のイラストが出たら、名前を声で言って答えます。まだ字が読めない子でも遊べます。声が使えないときは、3つの中から選ぶ答え方もできます。「わからない」と押すと、形のヒントと豆知識のヒントが出ます。</p>
+      </div>
+      <div class="card">
+        <h3>全36天体の図鑑</h3>
+        <p>惑星・準惑星・月や衛星・系外惑星・恒星の5つのグループに分けた図鑑。豆知識はひらがなとカタカナだけの短い文です。まだ写真のない天体には「イメージ」のマーク付きで、想像図だと分かるようになっています。</p>
+      </div>
+      <div class="card">
+        <h3>回っている すがた</h3>
+        <p>図鑑の詳細では、それぞれの天体が回っている動画が見られます。「ほんとうの ほしは、もっと ゆっくり まわっているよ」という注記つきで、静止画のイラストと見比べられます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>画面イメージ</h2>
+
+    <div class="feature">
+      <div>
+        <h3><span class="no">1</span>声で答えるクイズ</h3>
+        <p>「この ほしの なまえは？」と聞かれたら、声で名前を言って答えます。言えた言葉がその場で画面に出るので、聞き取ってもらえた実感が持てます。難易度は3段階で、はじめは太陽系の惑星から。漢字で聞き取られても、読みが合えば正解になります。</p>
+      </div>
+      <div class="phone"><img src="img/shot-quiz.jpg" alt="クイズ画面：火星の名前を声で答える" width="640" height="1386" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h3><span class="no">2</span>図鑑で「まわっている すがた」</h3>
+        <p>図鑑の詳細では、天体が回っている動画が見られます。木星のしま模様が流れていく様子など、静止画では分からない動きが見られます。豆知識はひらがなとカタカナだけの短い文で、読み聞かせにも使えます。</p>
+      </div>
+      <div class="phone"><img src="img/shot-detail.jpg" alt="図鑑の詳細画面：木星の回転動画と豆知識" width="640" height="1386" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3><span class="no">3</span>全36天体の図鑑</h3>
+        <p>惑星8・準惑星5・月や衛星8・系外惑星9・恒星6の、ぜんぶで36の天体を集めた図鑑です。クイズで正解した天体には「みつけたことがあるよ」のチェックが付くので、少しずつ集めていく楽しさがあります。</p>
+      </div>
+      <div class="phone"><img src="img/shot-zukan.jpg" alt="図鑑の一覧画面：惑星のグループ" width="640" height="1386" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h3><span class="no">4</span>恒星と系外惑星も</h3>
+        <p>太陽やシリウスなどの恒星、遠くの星のまわりを回る系外惑星も入っています。系外惑星など、まだ写真のない天体は想像図で、「イメージ」のマークが付いています。</p>
+      </div>
+      <div class="phone"><img src="img/shot-stars.jpg" alt="図鑑の一覧画面：恒星のグループ" width="640" height="1386" loading="lazy"></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>保護者の方へ</h2>
+    <div class="notes">
+      <p>・対象は未就学〜小学校低学年のお子さまです。アカウント登録は不要で、アプリ内に外部リンクや課金要素はありません（無料・アプリ内課金なし）。</p>
+      <p>・広告は子ども向け設定のバナー広告のみを表示します。</p>
+      <p>・イラストは、実物の写真を参考に描いたイメージです（写真ではありません）。系外惑星など、まだ写真のない天体は想像図です。</p>
+      <p style="margin:0">・難易度は3段階、日本語と英語に対応しています。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="siblings">
+      <a href="https://ymhrk719.github.io/">Yamabuki Haruki のアプリ</a>
+      <a href="https://ymhrk719.github.io/hanafuda-koikoi/">花札 こいこい</a>
+      <a href="https://ymhrk719.github.io/kinoko-naani/">きのこ なあに？</a>
+      <a href="https://ymhrk719.github.io/kurage-naani/">くらげ なあに？</a>
+    </p>
+    <p><a href="privacy-policy.html">プライバシーポリシー</a>　<a href="en.html">English</a></p>
+    <p>© 2026 Yamabuki Haruki</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet Quiz - Wakusei Naani? | A voice-answer space quiz for kids</title>
+<meta name="description" content="Planet Quiz - Wakusei Naani? is a space name-guessing quiz for kids for iPhone, iPad and Android — answer by saying the name out loud. It includes a picture-book guide to 36 worlds, from the planets of our solar system to faraway stars, each with its own spinning video. Coming soon to the stores (free, no account needed). Available in Japanese and English.">
+<link rel="canonical" href="https://ymhrk719.github.io/wakusei-naani/en.html">
+<link rel="alternate" hreflang="ja" href="https://ymhrk719.github.io/wakusei-naani/">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Planet Quiz - Wakusei Naani? | A voice-answer space quiz for kids">
+<meta property="og:description" content="A space name quiz for kids — answer by voice! Picture-book guide to 36 worlds, from the planets of our solar system to faraway stars, each with its own spinning video. Coming soon (free, no account needed).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ymhrk719.github.io/wakusei-naani/en.html">
+<meta property="og:image" content="https://ymhrk719.github.io/wakusei-naani/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Planet Quiz - Wakusei Naani?","operatingSystem":["iOS","Android"],"applicationCategory":"GameApplication","url":"https://ymhrk719.github.io/wakusei-naani/","inLanguage":["ja","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"Yamabuki Haruki"}}
+</script>
+<style>
+  :root{
+    --bg:#05091a;
+    --bg-deep:#02040c;
+    --card:rgba(255,255,255,.07);
+    --ink:#edf4ff;
+    --ink-soft:#a9c5f2;
+    --accent:#ff9e7d;
+    --accent2:#7fd4ff;
+    --line:rgba(169,197,242,.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(180deg,#02040c 0%,#0a1128 45%,#060b1d 75%,var(--bg-deep) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+  h2{
+    font-size:1.4rem;text-align:center;margin:0 0 1.1em;color:var(--ink);
+  }
+  h2::after{
+    content:"";display:block;width:56px;height:3px;border-radius:2px;
+    background:var(--accent);margin:.5em auto 0;opacity:.85;
+  }
+  section{padding:52px 0 8px;}
+  p{margin:0 0 1em;}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative;
+    text-align:center;
+    padding:64px 0 0;
+    overflow:hidden;
+  }
+  header.hero::before{ /* starfield */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+    background-image:
+      radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.8) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 32% 64%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(2.5px 2.5px at 57% 18%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 74% 48%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(2px 2px at 88% 30%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 45% 84%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(2px 2px at 6% 72%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 94% 78%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(90% 120% at 50% 0%, rgba(110,160,255,.20) 0%, rgba(110,160,255,0) 70%);
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .hero .icon{
+    width:120px;height:120px;border-radius:26px;
+    box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 32px rgba(110,160,255,.35);
+  }
+  .hero h1{font-size:2.1rem;margin:.45em 0 .15em;letter-spacing:.04em;text-shadow:0 0 18px rgba(110,160,255,.55),0 0 46px rgba(110,160,255,.30);}
+  .hero .tag{color:var(--ink-soft);font-size:1.05rem;margin:0 0 1.4em;}
+  .stores{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 0 8px;}
+  .store{
+    display:inline-block;padding:10px 22px;border-radius:999px;
+    border:2px solid var(--line);background:var(--card);color:var(--ink-soft);
+    font-size:.95rem;font-weight:700;
+    backdrop-filter:blur(6px);
+  }
+  .store.soon{opacity:.8;}
+  .hero .hero-img{
+    display:block;width:100%;max-width:880px;height:auto;aspect-ratio:1760/754;
+    margin:30px auto 0;
+    border-radius:18px;border:1px solid var(--line);
+    box-shadow:0 14px 40px rgba(0,0,0,.50),0 0 44px rgba(110,160,255,.14);
+  }
+
+  /* ---------- features ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;
+    backdrop-filter:blur(6px);
+  }
+  .card h3{margin:.1em 0 .5em;font-size:1.08rem;color:var(--accent);}
+  .card p{margin:0;color:var(--ink-soft);font-size:.96rem;}
+
+  /* ---------- feature rows with screenshots ---------- */
+  .feature{
+    display:grid;grid-template-columns:1fr 300px;gap:34px;align-items:center;
+    margin:0 0 44px;
+  }
+  .feature:last-child{margin-bottom:8px;}
+  .feature.flip{grid-template-columns:300px 1fr;}
+  .feature.flip .phone{order:-1;}
+  .feature h3{font-size:1.2rem;margin:0 0 .5em;color:var(--ink);}
+  .feature h3 .no{
+    display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;
+    border-radius:50%;background:rgba(127,212,255,.16);border:1px solid var(--line);
+    color:var(--accent2);font-size:.85em;margin-right:.45em;vertical-align:.08em;
+  }
+  .feature p{color:var(--ink-soft);font-size:.98rem;margin:0;}
+  .phone{
+    aspect-ratio:1125/2436;
+    border-radius:38px;padding:9px;
+    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+    border:1px solid var(--line);
+    box-shadow:0 16px 36px rgba(0,0,0,.50),0 0 30px rgba(110,160,255,.10);
+    backdrop-filter:blur(6px);
+  }
+  .phone img{display:block;width:100%;height:100%;object-fit:contain;border-radius:30px;}
+  @media (max-width:720px){
+    .feature,.feature.flip{grid-template-columns:1fr;gap:18px;}
+    .feature.flip .phone{order:0;}
+    .phone{max-width:280px;margin:0 auto;width:100%;}
+    .feature h3{text-align:center;}
+    .hero h1{font-size:1.8rem;}
+    section{padding:42px 0 8px;}
+  }
+
+  /* ---------- notes / footer ---------- */
+  .notes{
+    background:rgba(255,158,125,.08);border:1px dashed var(--line);border-radius:14px;
+    padding:18px 22px;color:var(--ink-soft);font-size:.95rem;
+  }
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:.9rem;
+    padding:44px 0 40px;margin-top:48px;border-top:1px solid var(--line);
+  }
+  footer a{color:var(--accent);}
+  footer .siblings{margin:0 0 1em;}
+  footer .siblings a{margin:0 .6em;white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="img/icon.jpg" alt="Planet Quiz - Wakusei Naani? app icon" width="256" height="256">
+    <h1>Planet Quiz - Wakusei Naani?</h1>
+    <p class="tag">A name-guessing quiz about planets and stars — answer by voice!<br>With a picture-book guide to 36 worlds.</p>
+    <div class="stores">
+      <!-- Replace with the App Store badge + link after release -->
+      <span class="store soon">App Store: Coming soon</span>
+      <!-- Replace with the Google Play badge + link after release -->
+      <span class="store soon">Google Play: Coming soon</span>
+    </div>
+    <img class="hero-img" src="img/hero.jpg" alt="Planet Quiz title art with the quiz and guide screens" width="1760" height="754">
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>About the app</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Answer by voice</h3>
+        <p>Look at the illustration and say its name out loud. Even children who can't type yet can play. If voice is not available, you can also answer by choosing from 3 options, and tapping "I don't know" gives a hint about its shape, plus a fun-fact hint.</p>
+      </div>
+      <div class="card">
+        <h3>A guide to 36 worlds</h3>
+        <p>36 worlds in 5 groups: planets, dwarf planets, moons, exoplanets and stars. Every world has a short, easy fun fact. Worlds that have never been photographed carry an "Artist's impression" label, so kids can tell real images from imagined ones.</p>
+      </div>
+      <div class="card">
+        <h3>Watch them spin</h3>
+        <p>Every world in the guide has a short video showing how it spins — with a note that real worlds spin much more slowly than the video, so kids can compare the moving view with the still illustration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Screenshots</h2>
+
+    <div class="feature">
+      <div>
+        <h3><span class="no">1</span>Answer by voice</h3>
+        <p>When asked "What is its name?", just say the name out loud. The words you said appear on screen right away, so children can feel that they were heard. There are 3 difficulty levels, starting with the planets of our solar system.</p>
+      </div>
+      <div class="phone"><img src="img/shot-quiz-en.jpg" alt="Quiz screen: answering the name of Mars by voice" width="640" height="1386" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h3><span class="no">2</span>See it spinning in the guide</h3>
+        <p>In the guide, every world has a video showing how it spins — like Jupiter's stripes flowing by — a kind of movement a still picture can't show. Each world also has a short, easy fun fact, handy for reading aloud.</p>
+      </div>
+      <div class="phone"><img src="img/shot-detail-en.jpg" alt="Guide detail screen: Jupiter's spinning video and fun fact" width="640" height="1386" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3><span class="no">3</span>36 worlds to collect</h3>
+        <p>The guide collects all 36 worlds: 8 planets, 5 dwarf planets, 8 moons, 9 exoplanets and 6 stars. Worlds you have answered correctly in the quiz get a "You've found it!" check, so there is fun in completing the set little by little.</p>
+      </div>
+      <div class="phone"><img src="img/shot-zukan-en.jpg" alt="Guide list screen: the Planets group" width="640" height="1386" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h3><span class="no">4</span>Stars and exoplanets, too</h3>
+        <p>The guide also includes stars such as the Sun and Sirius, and exoplanets orbiting faraway stars. Worlds that have never been photographed, such as exoplanets, are artist's impressions and carry an "Artist's impression" label.</p>
+      </div>
+      <div class="phone"><img src="img/shot-stars-en.jpg" alt="Guide list screen: the Exoplanets group" width="640" height="1386" loading="lazy"></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>For parents</h2>
+    <div class="notes">
+      <p>・Made for preschool to early elementary school children. No account is required, and the app contains no external links and no purchases (free, no in-app purchases).</p>
+      <p>・The only ads shown are banner ads with child-directed settings.</p>
+      <p>・Illustrations are drawn images based on real photos (they are not photographs). Exoplanets and other worlds that have never been photographed are artist's impressions.</p>
+      <p style="margin:0">・3 difficulty levels. Available in Japanese and English.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="siblings">
+      <a href="https://ymhrk719.github.io/">Apps by Yamabuki Haruki</a>
+      <a href="https://ymhrk719.github.io/hanafuda-koikoi/">Hanafuda Koi-Koi</a>
+      <a href="https://ymhrk719.github.io/kinoko-naani/">Kinoko Naani?</a>
+      <a href="https://ymhrk719.github.io/kurage-naani/">Kurage Naani?</a>
+    </p>
+    <p><a href="privacy-policy.html">Privacy Policy</a>　<a href="index.html">日本語</a></p>
+    <p>© 2026 Yamabuki Haruki</p>
+  </div>
+</footer>
+
+</body>
+</html>
